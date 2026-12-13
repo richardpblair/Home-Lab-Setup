@@ -192,7 +192,7 @@ Additional firewall rule validation, network segmentation, monitoring, and secur
 
 Cybersecurity Student | CompTIA Certified | U.S. Army Veteran
 
-Western Governors University  
+Western Governors University
 B.S. Cybersecurity and Information Assurance
 
 - [Professional Portfolio](https://richardpblair.github.io/)

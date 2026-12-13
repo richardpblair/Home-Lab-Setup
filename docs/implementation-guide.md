@@ -33,7 +33,7 @@ The Windows 11, Ubuntu, and Windows Server 2022 VMs reside within the internal n
 | Ubuntu | Ubuntu 24.04 LTS | 10.0.0.20 | Internal Server |
 | Kali | Kali Linux 2025.3 | 10.0.0.30 | Attacker |
 
-<br><br>			
+<br><br>
 
 ## Step 2: Setting Up VirtualBox
 I downloaded **VirtualBox 7.2.4** and the guest ISOs.
@@ -50,38 +50,38 @@ Here are the screenshots of how each VM was set up before installing the OS.
 
 Name: “Windows 11 Lab” | System: 4096 MB RAM, 2 Processors, 80 GB, and network set to “Internal Network: Cyber”
 
-![Windows 11](../screenshots/windows11.png) 
+![Windows 11](../screenshots/windows11.png)
 
 ### Ubuntu 24.04 LTS:
 
 Name: “Ubuntu Lab” | System: 2048 MB, 2 Processors, 25 GB, and network set to “Internal Network:  Cyber”
- 
-![Ubuntu](../screenshots/ubuntu.png) 
+
+![Ubuntu](../screenshots/ubuntu.png)
 
 ### Kali Linux 2025.3:
 
 Name: “Kali Linux Lab” | System: 4096 MB, 2 Processors, 25 GB, and network set to “Internal Network:  Cyber”
 
-![Kali Linux](../screenshots/kali.png)  
+![Kali Linux](../screenshots/kali.png)
 
 ### Windows Server 2022:
 
 Name: “Windows Server 2022” | System: 4096 MB, 2 Processors, 50 GB, and network set to “Internal Network:  Cyber”
 
-![Windows Server](../screenshots/windowserver.png)  
+![Windows Server](../screenshots/windowserver.png)
 
 ### Netgate pfSense:
 
 Name: “pfSense-Firewall” | System: 2048 MB, 20 GB, and network set to “External: NAT” & “Internal Network:  Cyber”
 
-![pfSense](../screenshots/pfSense.png)  
+![pfSense](../screenshots/pfSense.png)
 
 
 ### Configuring Network:
 
 Adapter 1: Host adapter (for Internet access)
 
-![Network Configuration](../screenshots/networkconfig.png)  
+![Network Configuration](../screenshots/networkconfig.png)
 
 <br><br>
 
@@ -89,39 +89,35 @@ Adapter 1: Host adapter (for Internet access)
 Installation on the systems is straightforward, similar to installing any other operating system. There are no special tricks or requirements unless you want to set up Windows without signing in; then, check this out. How to Install and Log in to Windows 11 Without a Microsoft Account
 
 ### <u>Windows 11:</u>
- 
+
 The Windows installer is showing “This might take a few minutes.”
 
-![Windows 11](../screenshots/windowsinstaller.png) 	 
+![Windows 11](../screenshots/windowsinstaller.png)
 
 Windows 11 is fully installed. (Notice the window header on top and the system tray below)
 
-![Windows 11](../screenshots/windowsfull.png) 
+![Windows 11](../screenshots/windowsfull.png)
 
 ### <u>Ubuntu Lab:</u>
- 
 Ubuntu Lab is up and running after a full upgrade and update.
 
-![Ubuntu](../screenshots/ubuntufull.png) 
+![Ubuntu](../screenshots/ubuntufull.png)
 
 ### <u>Kali Linux Lab:</u>
- 
 This Kali Link VM will be used as an attacker in future projects.
 
- ![Kali Linux](../screenshots/kalifull.png) 
+ ![Kali Linux](../screenshots/kalifull.png)
 
 ### <u>Windows Server 2022:</u>
- 
 Installed Windows Server 2022 Standard Evaluation.
 
- ![Windows Server 2022](../screenshots/serverinstall.png) 
+ ![Windows Server 2022](../screenshots/serverinstall.png)
 
 I will set this up in a later project for AD attacks.
 
- ![Windows Server 2022](../screenshots/serverfull.png) 
+ ![Windows Server 2022](../screenshots/serverfull.png)
 
 ### <u>pfSense-Firewall:</u>
- 
 Here is pfSense after installation. You can see WAN was set to 10.0.2.15/24 and LAN to 10.0.0.1/24
 
  ![pfSense](../screenshots/pfsensefull.png)
@@ -133,7 +129,7 @@ Here is pfSense after installation. You can see WAN was set to 10.0.2.15/24 and 
 <br>
 
 ![Guest Addition](../screenshots/guestaddition.png)
- 
+
 <br><br>
 
 ##  Step 4: Network Testing
