@@ -1,174 +1,206 @@
-# Building Home Cyber Lab with VirtualBox
-## Introduction:
-I’ve always wanted my own little digital playground where I could tinker and safely break things, hack things, and learn how to fix them again — without my neighbors calling the FBI.
 
-This project involves building a virtual cybersecurity home lab using Oracle VirtualBox, directly on my PC in Dallas, TX.
-### Objective:
-Create a simple environment with:
-* Windows 11 client
-* Ubuntu Server
-* pfSense firewall for traffic control
-* Kali Linux as an attacker
-* Windows Server 2022 for Active Directory
+![Virtual Cybersecurity Home Lab](assets/home-lab-banner.png)
 
-This setup will let me practice networking, system administration, and eventually security testing.
+# Virtual Cybersecurity Home Lab
 
-<br><br>
+**Virtualization, network infrastructure, firewall administration, and connectivity validation.**
 
-## Step 1: Planning the Lab
-Before spinning up VMs like a caffeinated sysadmin, I drew out my plan:
+![Category](https://img.shields.io/badge/Category-Network_and_Infrastructure-0F172A?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-258452?style=for-the-badge)
+![Environment](https://img.shields.io/badge/Environment-Virtual_Lab-0891B2?style=for-the-badge)
 
-![Network Diagram](images/network.png)
+---
 
-A simple diagram showing pfSense connected to both the “NAT (WAN/Internet)” and an “Internal Network: Cyber (LAN).”
-The Windows 11, Ubuntu, and Windows Server 2022 VMs reside within the internal network labeled “Cyber”.
+## 01 — Project Overview
 
-### Network Plan:
+This project demonstrates the design and implementation of a virtual cybersecurity home lab using Oracle VirtualBox.
 
-|**Device**	| **OS** | **IP Address** | **Role** |
-| ----- | -- | ---------- | ---- |
-| pfSense | FreeBSD | 10.0.0.1 | Firewall/Gateway |
-| Windows 11 | Win 11 | 10.0.0.10 |	Client/Workstation|
-| Windows Server | Window Server 2022 |	10.0.0.40 |	Active Directory |
-| Ubuntu | Ubuntu 24.04 LTS | 10.0.0.20 | Internal Server |
-| Kali | Kali Linux 2025.3 | 10.0.0.30 | Attacker |
+The environment consists of five virtual machines operating within a dedicated virtual network, with a pfSense firewall providing gateway services and controlled internet connectivity.
 
-<br><br>			
+The laboratory was established to develop practical skills in networking, virtualization, Windows and Linux administration, and defensive cybersecurity.
 
-## Step 2: Setting Up VirtualBox
-I downloaded **VirtualBox 7.2.4** and the guest ISOs.
+This environment also served as the foundation for my subsequent Active Directory Identity Management Lab.
 
-**VM Specs (for my machine):**
-* CPU: AMD Ryzen 9 9950X
-* RAM: 64 GB DDR5-6000
-* Storage: 4 TB NVMe (RAID-5, because I like my bits safe)
+## 02 — Project Objectives
 
-## Creating the VMs
-Here are the screenshots of how each VM was set up before installing the OS.
+- Design a virtual cybersecurity network.
+- Deploy Windows and Linux virtual machines.
+- Configure a pfSense firewall and network gateway.
+- Establish a dedicated internal virtual network.
+- Configure and verify network connectivity.
+- Validate remote administration using SSH.
+- Establish a foundation for future cybersecurity projects.
 
-### Windows 11:
+## 03 — Technologies and Skills
 
-Name: “Windows 11 Lab” | System: 4096 MB RAM, 2 Processors, 80 GB, and network set to “Internal Network: Cyber”
+| Technology | Practical Application |
+|---|---|
+| Oracle VirtualBox 7.2.4 | Virtual machine deployment and virtual networking |
+| pfSense | Firewall, routing, and network gateway |
+| Windows 11 | Client workstation administration |
+| Windows Server 2022 | Enterprise server infrastructure |
+| Ubuntu 24.04 LTS | Linux server administration |
+| Kali Linux 2025.3 | Authorized security testing platform |
+| IPv4 / TCP-IP | Network addressing and communication |
+| ICMP | Network connectivity validation |
+| SSH | Secure remote administration |
+| NAT | External network connectivity |
+| Affinity | Technical architecture and visual documentation |
+| Git and GitHub | Version control and project publication |
 
-![Windows 11](images/windows11.png) 
+### Security Concepts
 
-### Ubuntu 24.04 LTS:
+- Virtual network isolation
+- Firewall placement
+- Network address translation
+- Secure remote administration
+- Network troubleshooting
+- Controlled cybersecurity testing environments
 
-Name: “Ubuntu Lab” | System: 2048 MB, 2 Processors, 25 GB, and network set to “Internal Network:  Cyber”
- 
-![Ubuntu](images/ubuntu.png) 
+## 04 — Network Architecture
 
-### Kali Linux 2025.3:
+The laboratory uses a VirtualBox internal network named Cyber.
 
-Name: “Kali Linux Lab” | System: 4096 MB, 2 Processors, 25 GB, and network set to “Internal Network:  Cyber”
+pfSense connects the internal network to the external VirtualBox NAT network through separate LAN and WAN interfaces.
 
-![Kali Linux](images/kali.png)  
+![Home Lab Network Architecture](assets/home-lab-architecture.png)
 
-### Windows Server 2022:
+### Network Inventory
 
-Name: “Windows Server 2022” | System: 4096 MB, 2 Processors, 50 GB, and network set to “Internal Network:  Cyber”
+| System | IP Address | Role |
+|---|---|---|
+| pfSense WAN | 10.0.2.15/24 | External NAT interface |
+| pfSense LAN | 10.0.0.1/24 | Internal network gateway |
+| Windows 11 | 10.0.0.10 | Client workstation |
+| Ubuntu Server | 10.0.0.20 | Linux server and SSH access |
+| Kali Linux | 10.0.0.30 | Security testing platform |
+| Windows Server 2022 | 10.0.0.40 | Enterprise server |
 
-![Windows Server](images/windowserver.png)  
+### Network Configuration
 
-### Netgate pfSense:
+| Configuration | Value |
+|---|---|
+| Hypervisor | Oracle VirtualBox |
+| Internal Network | Cyber |
+| LAN Subnet | 10.0.0.0/24 |
+| LAN Gateway | 10.0.0.1 |
+| External Connectivity | VirtualBox NAT |
+| Total Virtual Machines | 5 |
 
-Name: “pfSense-Firewall” | System: 2048 MB, 20 GB, and network set to “External: NAT” & “Internal Network:  Cyber”
+Devices on the internal subnet can communicate directly with one another. Traffic destined for external networks is routed through the pfSense gateway.
 
-![pfSense](images/pfSense.png)  
+The diagram represents the original laboratory configuration.
 
+## 05 — Implementation
 
-### Configuring Network:
+### Infrastructure Deployment
 
-Adapter 1: Host adapter (for Internet access)
+- Planned the virtual network topology and IP addressing.
+- Configured VirtualBox virtual machines.
+- Installed Windows, Linux, and pfSense operating systems.
+- Established internal and external virtual network connections.
+- Configured pfSense WAN and LAN interfaces.
+- Verified operating system and network functionality.
 
-![Network Configuration](images/networkconfig.png)  
+### Detailed Implementation
 
-<br><br>
+The original installation procedures, virtual machine specifications, configuration details, and technical screenshots are available in the following guide:
 
-## Step 3: Installing the OS
-Installation on the systems is straightforward, similar to installing any other operating system. There are no special tricks or requirements unless you want to set up Windows without signing in; then, check this out. How to Install and Log in to Windows 11 Without a Microsoft Account
+[View Implementation Guide](docs/implementation-guide.md)
 
-### <u>Windows 11:</u>
- 
-The Windows installer is showing “This might take a few minutes.”
+## 06 — Testing and Results
 
-![Windows 11](images/windowsinstaller.png) 	 
+Connectivity testing was performed to verify the functionality of the virtual network and remote administration capabilities.
 
-Windows 11 is fully installed. (Notice the window header on top and the system tray below)
+| Test | Expected Result | Documented Result |
+|---|---|---|
+| Windows IP configuration | Valid network configuration | Verified |
+| Ubuntu IP configuration | Valid network configuration | Verified |
+| Internal ICMP connectivity | Successful response from Ubuntu | Passed |
+| SSH from Windows to Ubuntu | Successful remote connection | Passed |
+| Ubuntu external connectivity | Successful ICMP response from 8.8.8.8 | Passed |
 
-![Windows 11](images/windowsfull.png) 
+### Technical Evidence
 
-### <u>Ubuntu Lab:</u>
- 
-Ubuntu Lab is up and running after a full upgrade and update.
+| Evidence | Screenshot |
+|---|---|
+| pfSense interface configuration | [View](screenshots/pfsensefull.png) |
+| Internal network connectivity | [View](screenshots/bidirectional%20ping.png) |
+| Remote SSH administration | [View](screenshots/ssh.png) |
+| External network connectivity | [View](screenshots/ping.png) |
 
-![Ubuntu](images/ubuntufull.png) 
+### Project Outcomes
 
-### <u>Kali Linux Lab:</u>
- 
-This Kali Link VM will be used as an attacker in future projects.
+- Five virtual machines deployed.
+- Dedicated virtual network established.
+- pfSense WAN and LAN interfaces configured.
+- Internal network connectivity verified.
+- SSH remote administration demonstrated.
+- External IP connectivity verified from Ubuntu.
 
- ![Kali Linux](images/kalifull.png) 
+These results demonstrate foundational network functionality. They do not constitute comprehensive firewall or network security validation.
 
-### <u>Windows Server 2022:</u>
- 
-Installed Windows Server 2022 Standard Evaluation.
+## 07 — Challenges and Lessons Learned
 
- ![Windows Server 2022](images/serverinstall.png) 
+This project strengthened my understanding of the relationship between virtualization, network configuration, operating systems, and security infrastructure.
 
-I will set this up in a later project for AD attacks.
+### Key Lessons
 
- ![Windows Server 2022](images/serverfull.png) 
+- Virtual networking modes determine how virtual machines communicate.
+- Correct IP addressing and gateway configuration are essential for network functionality.
+- Communication within a subnet does not require routing through a firewall.
+- ICMP provides a useful initial connectivity troubleshooting mechanism.
+- SSH enables secure remote administration of Linux systems.
+- Technical documentation supports troubleshooting and environment reconstruction.
 
-### <u>pfSense-Firewall:</u>
- 
-Here is pfSense after installation. You can see WAN was set to 10.0.2.15/24 and LAN to 10.0.0.1/24
+### Security Considerations
 
- ![pfSense](images/pfsensefull.png)
+The environment was designed for controlled educational use.
 
-<br>
+The shared internal subnet provides separation from the physical network through VirtualBox's internal networking configuration. It does not provide segmentation between individual laboratory virtual machines.
 
-### One additional thing I would recommend is installing the VboxGuestAddition.iso so your screen can be resized. It helped me with an ultra-wide screen, and it was super easy to do. On the VirtualBox menu, go to Devices > Insert Guest Additions CD image.. From there, follow the onscreen instructions and reboot the VM. Once the system comes back online, you will be able to resize your screen, and the GUI will adapt
+Additional firewall rule validation, network segmentation, monitoring, and security hardening would be necessary for more advanced security testing.
 
-<br>
+## 08 — Future Improvements
 
-![Guest Addition](images/guestaddition.png)
- 
-<br><br>
+- [x] Deploy an Active Directory domain environment.
+- [ ] Implement additional network segmentation.
+- [ ] Configure and validate firewall access rules.
+- [ ] Implement centralized security logging.
+- [ ] Deploy a SIEM platform.
+- [ ] Analyze Windows and Linux security events.
+- [ ] Conduct authorized defensive security exercises.
 
-##  Step 4: Network Testing
-Now the fun part — making the machines talk.
-1.	Checked IPs
-* On Windows: ipconfig
-* On Ubuntu: ip addr show
-2.	Pinged between them:
-* Pinging 10.0.0.20 with 32 bytes of data: Reply from 10.0.0.20 time<1ms. Everything was connected through pfSense — mission success!
+### Related Project
 
-![Bidirectional](images/bidirectional%20ping.png)
+[Active Directory — Identity Management Lab](https://github.com/richardpblair/Active-Directory-Domain-Lab)
 
-<br><br>
+---
 
-## Step 5: Experimenting
-To prove everything worked, I tested a few things:
-* From Windows → SSH into Ubuntu: ssh boston@10.0.0.20
+## Repository Structure
 
-![SSH](/images/ssh.png)
+    Home-Lab-Setup/
+    ├── assets/          # Project banner and architecture
+    ├── docs/            # Detailed implementation guide
+    ├── screenshots/     # Technical evidence
+    ├── .gitignore       # Git exclusion rules
+    └── README.md       # Project documentation
 
-* From Ubuntu → Ping 8.8.8.8 to confirm Internet through pfSense
+## Author
 
-![Ping 8.8.8.8](images/ping.png)
+**Richard P. Blair**
 
-<br><br>
+Cybersecurity Student | CompTIA Certified | U.S. Army Veteran
 
-## Step 6: Reflection
+Western Governors University  
+B.S. Cybersecurity and Information Assurance
 
-### This first lab taught me:
-* VirtualBox networking modes are key to any virtual setup.
-* pfSense is both awesome and intimidating at first glance.
-* Documentation (and screenshots) are your best friend for recreating labs later.
+- [Professional Portfolio](https://richardpblair.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/richardpblair/)
+- [GitHub](https://github.com/richardpblair)
 
-### Next Steps:
-* Permote windows server to a domain controler and join Windows 11 to the domain.
-* Practice DHCP, DNS, and Group Policy
-* Simulate attacks with Kali Linux in a safe subnet
+---
 
+This project was conducted for educational and professional development purposes within an authorized virtual laboratory environment.
+
+**Discipline | Integrity | Continuous Learning**

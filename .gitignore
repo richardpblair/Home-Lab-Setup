@@ -1,0 +1,12 @@
+# Affinity temporary files
+*~lock~
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
+
+# Local editor settings
+.vscode/
